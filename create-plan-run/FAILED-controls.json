@@ -1,0 +1,41 @@
+{
+  "url": "https://admin.omega.kennectapi.com/dsm/psb/b54be910-9b17-4414-a110-bc6b8cbf0b4c/f288ebdb-5d14-478f-86c5-59798795d052",
+  "clickable": [
+    "Explore",
+    "CMF (Legacy)",
+    "CMF - Attribution Pipeline",
+    "KPI Builder",
+    "Incentive Plans",
+    "Scenario Modeling",
+    "Collapse sidebar",
+    "Search screens… (e.g. KPI, payouts, employees) Alt+K",
+    "Guide",
+    "MS",
+    "Back to Scheme Set",
+    "Test Multi Inc",
+    "Payout criteria Copy",
+    "Edit Mode",
+    "View Mode",
+    "Debug Scheme",
+    "Validate",
+    "Publish",
+    "Mouse and keyboard shortcuts",
+    "Clear the benefit table",
+    "New Incentive Rule",
+    "Attachments",
+    "Add",
+    "Next",
+    "Bound",
+    "String",
+    "Additional Metrics",
+    "Turn off split by Business Unit"
+  ],
+  "fields": [
+    "Search Incentives [text]",
+    "Pay highest row only [checkbox]",
+    "? [text]",
+    "Search Dimensions [text]",
+    "? [checkbox]",
+    "? [checkbox]"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "_readme": "Creates qualification criteria inside an existing schemeset: category tab -> search schemeset -> View -> Qualifying Criteria tab -> one pass per row of data.criteria. Row fields: type (radio label: 'Basic Eligibility' | 'Advanced Eligibility' | 'Value Adjustment'), kpi, name; BASIC rows: ov, op (exact operator text, e.g. 'Greater than'), value; ADVANCED/VALUE rows: expression; every row has metrics = a list of {output, default, period (optional radio text, e.g. 'Same as Base KPI'), baseParams (any value = tick 'Base KPI parameters')}. Add more metrics to a row's list for criteria that use several metrics. A field that is missing is skipped. Set vars.schemeset to the FULL schemeset name (or SS_SCHEMESET per run). --dry-run stops before the first criterion's final Save; 'node create-criteria.mjs --record' stops at the record marker (inside the schemeset) for the Inspector.",
+  "tenant": "CMF Revamp v3.5 migration",
+  "vars": {
+    "category": "Test Multi Inc",
+    "search": "payout",
+    "schemeset": "payout"
+  },
+  "data": {
+    "criteria": [
+      {
+        "type": "Basic Eligibility",
+        "kpi": "POSITION WISE PRODUCT WISE ACH SECOND",
+        "name": "basic qualification criteria {{timestamp}}",
+        "ov": "ACH PERCENT",
+        "op": "Greater than",
+        "value": 90,
+        "metrics": [
+          {
+            "output": "ACH_PERCENT",
+            "default": 0,
+            "period": "Same as Base KPI",
+            "baseParams": "yes"
+          }
+        ]
+      },
+      {
+        "type": "Advanced Eligibility",
+        "kpi": "POSITION WISE PRODUCT WISE ACH SECOND",
+        "name": "advance criteria {{timestamp}}",
+        "expression": "if(@[ACH PERCENT] > 800, true, false)",
+        "metrics": [
+          {
+            "output": "ACH_PERCENT",
+            "default": 0,
+            "baseParams": "yes"
+          }
+        ]
+      },
+      {
+        "type": "Value Adjustment",
+        "kpi": "POSITION WISE PRODUCT WISE ACH SECOND",
+        "name": "value adjust {{timestamp}}",
+        "expression": "if(@[ACH PERCENT] > 800, @[ACH PERCENT] * 3, @[ACH PERCENT] * 10)",
+        "metrics": [
+          {
+            "output": "ACH_PERCENT",
+            "default": 0,
+            "baseParams": "yes"
+          }
+        ]
+      }
+    ]
+  },
+  "navigate": [
+    {
+      "card": "Incentive Management"
+    },
+    {
+      "click": "Incentive Setup"
+    },
+    {
+      "click": "Manage Incentive Plans"
+    }
+  ],
+  "steps": [
+    {
+      "click": "{{category}}"
+    },
+    {
+      "fill": "Search",
+      "value": "{{search}}"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "clickRow": "{{schemeset}}",
+      "button": "View"
+    },
+    {
+      "record": true
+    },
+    {
+      "click": "Qualifying Criteria"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "repeat": "criteria",
+      "steps": [
+        {
+          "click": {
+            "css": "button.v-btn--icon:has(path[d='M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z']):visible"
+          }
+        },
+        {
+          "radio": "{{type}}"
+        },
+        {
+          "open": "Select KPI"
+        },
+        {
+          "option": "{{kpi}}"
+        },
+        {
+          "click": "Basic Details & KPI",
+          "optional": true
+        },
+        {
+          "fill": "e.g. CALL AVERAGE",
+          "value": "{{name}}"
+        },
+        {
+          "click": "Next"
+        },
+        {
+          "repeat": "metrics",
+          "steps": [
+            {
+              "click": "Metric"
+            },
+            {
+              "open": "Select Output Field for"
+            },
+            {
+              "option": "{{output}}"
+            },
+            {
+              "fill": "Default Value",
+              "value": "{{default}}",
+              "when": "default"
+            },
+            {
+              "radio": "{{period}}",
+              "when": "period"
+            },
+            {
+              "check": "Base KPI parameters",
+              "when": "baseParams"
+            },
+            {
+              "click": "Save"
+            },
+            {
+              "wait": 800
+            }
+          ]
+        },
+        {
+          "click": "Next"
+        },
+        {
+          "open": "Select OV",
+          "when": "ov"
+        },
+        {
+          "option": "{{ov}}",
+          "when": "ov"
+        },
+        {
+          "chooseOption": "{{op}}",
+          "exact": true,
+          "after": "Select OV",
+          "when": "op"
+        },
+        {
+          "fill": "Enter value of KPI",
+          "value": "{{value}}",
+          "when": "value"
+        },
+        {
+          "expression": {
+            "css": "[id^='highlight-exp-']"
+          },
+          "value": "{{expression}}",
+          "when": "expression"
+        },
+        {
+          "wait": 500,
+          "when": "expression"
+        },
+        {
+          "click": "Generate Summary",
+          "when": "expression"
+        },
+        {
+          "wait": 3000,
+          "when": "expression"
+        },
+        {
+          "click": "Save",
+          "final": true
+        },
+        {
+          "saved": true
+        },
+        {
+          "wait": 1500
+        }
+      ]
+    }
+  ]
+}

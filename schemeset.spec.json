@@ -1,0 +1,52 @@
+{
+  "_readme": "Creates ONE schemeset on the Incentive Plan screen and saves it. Dropdown options are picked by their text. The BU is chosen AFTER the collection because its list depends on it. Set the BU in vars.bu, or override per run with the SS_BU env var. Use --dry-run to stop before Save.",
+  "tenant": "CMF Revamp v3.5 migration",
+  "vars": {
+    "name": "schemeset for automation testing {{timestamp}}",
+    "bu": "Sales"
+  },
+  "navigate": [
+    {
+      "card": "Incentive Management"
+    },
+    {
+      "click": "Incentive Setup"
+    },
+    {
+      "click": "Manage Incentive Plans"
+    }
+  ],
+  "steps": [
+    {
+      "click": "Create Schemeset"
+    },
+    {
+      "fill": "Enter Display Name",
+      "value": "{{name}}"
+    },
+    {
+      "chooseOption": {
+        "regex": "-2026"
+      }
+    },
+    {
+      "chooseOption": "Regular Incentives"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "selectAll": "Select BU"
+    },
+    {
+      "checkFirst": true
+    },
+    {
+      "click": "Save",
+      "final": true
+    }
+  ],
+  "verify": {
+    "text": "{{name}}"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "url": "https://admin.omega.kennectapi.com/dsm/psb/b54be910-9b17-4414-a110-bc6b8cbf0b4c",
+  "clickable": [
+    "Explore",
+    "CMF - Attribution Pipeline",
+    "New Attribution Pipeline",
+    "KPI Builder",
+    "Incentive Plans",
+    "Scenario Modeling",
+    "Collapse sidebar",
+    "Search screens… (e.g. KPI, payouts, employees) Alt+K",
+    "Guide",
+    "MS",
+    "Back to schemesets",
+    "Test Multi Inc",
+    "Payout criteria Copy",
+    "Plans",
+    "Metric Flow Builder",
+    "User Groups",
+    "Qualifying Criteria",
+    "Payout Criteria",
+    "Payout Charts",
+    "Categories",
+    "Scheme Repository",
+    "Operations",
+    "Category Sequencing",
+    "New Category",
+    "Edit category",
+    "Delete category",
+    "Edit category",
+    "Delete category",
+    "Edit category",
+    "Delete category",
+    "Edit category",
+    "Delete category",
+    "Edit category",
+    "Delete category"
+  ],
+  "fields": [
+    "Search [text]"
+  ]
+}

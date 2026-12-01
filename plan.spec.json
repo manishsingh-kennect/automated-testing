@@ -1,0 +1,215 @@
+{
+  "_readme": "Creates ONE plan under an existing schemeset, adds the KPI and the incentive rules, validates and publishes. Flow: category tab -> search schemeset -> View -> New Plan -> wizard -> Save (dry-run stops here) -> KPI -> incentive rules (one per row of data.rules) -> Validate -> Criteria -> Publish. Add or remove rows in data.rules to get more or fewer incentive rules. Row fields: product, minusInf (any value = tick Minus infinity), plusInf (any value = tick Plus infinity), lower, upper, payout (fixed). A field that is missing from a row is skipped. Use --no-publish to stop before the Publish steps; Chrome stays open at the end.",
+  "tenant": "CMF Revamp v3.5 migration",
+  "vars": {
+    "category": "Test Multi Inc",
+    "search": "payout",
+    "schemeset": "payout",
+    "planName": "testing a automation plan {{timestamp}}",
+    "baseMetric": "ACH_PERCENT",
+    "baseFlow": "COPY OF POSITION WISE PRODUCT WISE ACH"
+  },
+  "data": {
+    "rules": [
+      {
+        "product": "ALL PRODUCT",
+        "minusInf": "yes",
+        "upper": 0,
+        "payout": 2000
+      },
+      {
+        "product": "ALL PRODUCT",
+        "lower": 0,
+        "upper": 350,
+        "payout": 500
+      }
+    ]
+  },
+  "navigate": [
+    {
+      "card": "Incentive Management"
+    },
+    {
+      "click": "Incentive Setup"
+    },
+    {
+      "click": "Manage Incentive Plans"
+    }
+  ],
+  "steps": [
+    {
+      "click": "{{category}}"
+    },
+    {
+      "fill": "Search",
+      "value": "{{search}}"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "clickRow": "{{schemeset}}",
+      "button": "View"
+    },
+    {
+      "click": "New Plan"
+    },
+    {
+      "selectAll": "Select BU"
+    },
+    {
+      "selectFirst": "Select User group"
+    },
+    {
+      "click": "Next"
+    },
+    {
+      "radio": "Monthly"
+    },
+    {
+      "click": "Next"
+    },
+    {
+      "click": "Next"
+    },
+    {
+      "fill": "Enter Scheme Name",
+      "value": "{{planName}}"
+    },
+    {
+      "chooseOption": "growth",
+      "after": "Enter Scheme Name"
+    },
+    {
+      "click": "Save",
+      "final": true
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "click": "Add"
+    },
+    {
+      "click": "Select Base Metric"
+    },
+    {
+      "metric": "{{baseMetric}}",
+      "flow": "{{baseFlow}}"
+    },
+    {
+      "click": "Bound"
+    },
+    {
+      "click": "Save"
+    },
+    {
+      "click": "Do it Later",
+      "optional": true
+    },
+    {
+      "click": "Do it Later",
+      "optional": true
+    },
+    {
+      "repeat": "rules",
+      "steps": [
+        {
+          "click": "New Incentive Rule"
+        },
+        {
+          "open": "Search or type to add"
+        },
+        {
+          "option": "{{product}}"
+        },
+        {
+          "open": "Search all slabs…",
+          "alt": ["Search all slabs", "Search"]
+        },
+        {
+          "click": "New slab"
+        },
+        {
+          "check": "Minus infinity",
+          "when": "minusInf"
+        },
+        {
+          "check": "Plus infinity",
+          "when": "plusInf"
+        },
+        {
+          "fill": "Enter Lower Limit",
+          "value": "{{lower}}",
+          "when": "lower"
+        },
+        {
+          "fill": "Enter Upper Limit",
+          "value": "{{upper}}",
+          "when": "upper"
+        },
+        {
+          "click": "Add"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "Add"
+        },
+        {
+          "radio": "Fixed"
+        },
+        {
+          "fillAfter": "Fixed",
+          "value": "{{payout}}"
+        },
+        {
+          "click": "Save"
+        },
+        {
+          "click": {
+            "css": ".v-btn.v-btn--flat.v-btn--icon"
+          }
+        }
+      ]
+    },
+    {
+      "click": {
+        "css": ".v-btn.v-btn--icon.v-btn--slim"
+      }
+    },
+    {
+      "click": "Validate"
+    },
+    {
+      "click": "Close"
+    },
+    {
+      "click": "Attachments"
+    },
+    {
+      "click": "Criteria"
+    },
+    {
+      "click": "Qualifying"
+    },
+    {
+      "click": "Publish",
+      "publish": true
+    },
+    {
+      "click": "Publish",
+      "publish": true
+    },
+    {
+      "click": {
+        "css": ".v-btn.v-btn--icon.v-btn--slim"
+      },
+      "publish": true
+    }
+  ],
+  "verify": {
+    "text": "{{planName}}"
+  }
+}

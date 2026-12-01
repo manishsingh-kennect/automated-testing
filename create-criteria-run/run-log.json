@@ -1,0 +1,86 @@
+{
+  "stamp": "202612011628",
+  "vars": {
+    "timestamp": "202612011628",
+    "category": "Test Multi Inc",
+    "search": "payout",
+    "schemeset": "payout"
+  },
+  "log": [
+    {
+      "step": "1",
+      "action": "{\"click\":\"{{category}}\"}",
+      "ok": true
+    },
+    {
+      "step": "2",
+      "action": "{\"fill\":\"Search\",\"value\":\"{{search}}\"}",
+      "ok": true
+    },
+    {
+      "step": "3",
+      "action": "{\"wait\":1500}",
+      "ok": true
+    },
+    {
+      "step": "4",
+      "action": "{\"clickRow\":\"{{schemeset}}\",\"button\":\"View\"}",
+      "ok": true
+    },
+    {
+      "step": "6",
+      "action": "{\"click\":\"Categories\"}",
+      "ok": true
+    },
+    {
+      "step": "7",
+      "action": "{\"wait\":1500}",
+      "ok": true
+    },
+    {
+      "step": "8.1.1",
+      "action": "{\"click\":\"New Category\"}",
+      "ok": true
+    },
+    {
+      "step": "8.1.2",
+      "action": "{\"wait\":1000}",
+      "ok": true
+    },
+    {
+      "step": "8.1.3",
+      "action": "{\"click\":{\"css\":\"input[aria-label='Category name']\"}}",
+      "ok": true
+    },
+    {
+      "step": "8.1.4",
+      "action": "{\"type\":{\"css\":\"input[aria-label='Category name']\"},\"value\":\"{{categoryName}}\"}",
+      "ok": true
+    },
+    {
+      "step": "8.1.5",
+      "action": "{\"wait\":400}",
+      "ok": true
+    },
+    {
+      "step": "8.1.6",
+      "action": "{\"click\":{\"css\":\"button[aria-label='Create category']:visible\"}}",
+      "ok": true
+    },
+    {
+      "step": "8.1.7",
+      "action": "{\"saved\":\"Category name\"}",
+      "ok": true
+    },
+    {
+      "step": "8.1.8",
+      "action": "{\"expect\":\"{{categoryName}}\"}",
+      "ok": true
+    },
+    {
+      "step": "8.1.9",
+      "action": "{\"wait\":1000}",
+      "ok": true
+    }
+  ]
+}

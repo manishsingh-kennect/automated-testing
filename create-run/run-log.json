@@ -1,0 +1,54 @@
+{
+  "stamp": "202611300801",
+  "vars": {
+    "timestamp": "202611300801",
+    "name": "schemeset for automation testing 202611300801",
+    "bu": "Sales"
+  },
+  "log": [
+    {
+      "step": 1,
+      "action": "{\"click\":\"Create Schemeset\"}",
+      "ok": true
+    },
+    {
+      "step": 2,
+      "action": "{\"fill\":\"Enter Display Name\",\"value\":\"{{name}}\"}",
+      "ok": true
+    },
+    {
+      "step": 3,
+      "action": "{\"chooseOption\":{\"regex\":\"-2026\"}}",
+      "ok": true
+    },
+    {
+      "step": 4,
+      "action": "{\"chooseOption\":\"Regular Incentives\"}",
+      "ok": true
+    },
+    {
+      "step": 5,
+      "action": "{\"wait\":1500}",
+      "ok": true
+    },
+    {
+      "step": 6,
+      "action": "{\"selectAll\":\"Select BU\"}",
+      "ok": true
+    },
+    {
+      "step": 7,
+      "action": "{\"checkFirst\":true}",
+      "ok": true
+    },
+    {
+      "step": 8,
+      "action": "{\"click\":\"Save\"}",
+      "ok": true
+    },
+    {
+      "verify": "schemeset for automation testing 202611300801",
+      "found": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://admin.omega.kennectapi.com/dsm/psb",
+  "clickable": [
+    "Explore",
+    "CMF (Legacy)",
+    "CMF - Attribution Pipeline",
+    "KPI Builder",
+    "Incentive Plans",
+    "Scenario Modeling",
+    "Collapse sidebar",
+    "Search screens… (e.g. KPI, payouts, employees) Alt+K",
+    "Guide",
+    "MS",
+    "mQuote",
+    "Migrate Collections",
+    "Create Schemeset",
+    "Open",
+    "Cancel",
+    "Save"
+  ],
+  "fields": [
+    "Search [text]",
+    "? [checkbox]",
+    "Enter Display Name [text]",
+    "? [div]",
+    "Select Collection [text]",
+    "? [div]",
+    "Open [text]",
+    "? [checkbox]"
+  ]
+}

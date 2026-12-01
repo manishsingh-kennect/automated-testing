@@ -1,0 +1,98 @@
+{
+  "_readme": "Creates categories inside an existing schemeset: category tab -> search schemeset -> View -> Categories tab -> one pass per row of data.categories (New Category -> Category name -> Create category). Add more rows to data.categories to create more. Run: SPEC=category.spec.json node create-criteria.mjs (or just node create-category.mjs). --dry-run stops before the first 'Create category' click.",
+  "tenant": "CMF Revamp v3.5 migration",
+  "vars": {
+    "category": "Test Multi Inc",
+    "search": "payout",
+    "schemeset": "payout"
+  },
+  "data": {
+    "categories": [
+      {
+        "categoryName": "new category {{timestamp}}"
+      }
+    ]
+  },
+  "navigate": [
+    {
+      "card": "Incentive Management"
+    },
+    {
+      "click": "Incentive Setup"
+    },
+    {
+      "click": "Manage Incentive Plans"
+    }
+  ],
+  "steps": [
+    {
+      "click": "{{category}}"
+    },
+    {
+      "fill": "Search",
+      "value": "{{search}}"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "clickRow": "{{schemeset}}",
+      "button": "View"
+    },
+    {
+      "record": true
+    },
+    {
+      "click": "Categories"
+    },
+    {
+      "wait": 1000
+    },
+    {
+      "repeat": "categories",
+      "steps": [
+        {
+          "click": "New Category"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "New Category",
+          "unless": "Category name"
+        },
+        {
+          "click": {
+            "css": "input.inline-create__input[aria-label='Category name']"
+          }
+        },
+        {
+          "type": {
+            "css": "input.inline-create__input[aria-label='Category name']"
+          },
+          "value": "{{categoryName}}"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": {
+            "css": "button[aria-label='Create category']:visible"
+          },
+          "final": true
+        },
+        {
+          "saved": "Category name",
+          "optional": true
+        },
+        {
+          "expect": "{{categoryName}}",
+          "optional": true
+        },
+        {
+          "wait": 1000
+        }
+      ]
+    }
+  ]
+}

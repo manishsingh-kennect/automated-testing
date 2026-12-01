@@ -1,0 +1,22 @@
+[
+  {
+    "idx": 0,
+    "title": "Organization Management",
+    "text": "Organization Management Manage Positions, Employees, Business Units, Resources, Offerings and more"
+  },
+  {
+    "idx": 1,
+    "title": "Incentive Management",
+    "text": "Incentive Management Manage Datasets, KPI,Incentives Calculation,and more"
+  },
+  {
+    "idx": 2,
+    "title": "Data Warehouse",
+    "text": "Data Warehouse Manage General Reports,Incetive Reports,Master Journey,Core Journey and more"
+  },
+  {
+    "idx": 3,
+    "title": "DSI",
+    "text": "DSI Manage Chart builder, Create and Manage Apps,Announcements,Letters and more"
+  }
+]
