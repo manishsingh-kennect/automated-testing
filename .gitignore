@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Script run output (screenshots, failure dumps, recordings)
+create-criteria-run/
+create-category-run/
+*-run/
+FAILED*.png
+FAILED-controls.json
+
+# Playwright artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.auth/
+auth.json
+storageState.json
+*.har
+*.trace.zip
+videos/
+traces/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Temp files
+tmp/
+temp/
+*.tmp
